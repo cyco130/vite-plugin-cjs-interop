@@ -82,7 +82,7 @@ The matcher uses [minimatch](https://github.com/isaacs/minimatch) underneath, fo
 We currently test the plugin end-to-end (both SSR and client, in both `vite build` and `vite dev` modes) against the latest patch of:
 
 - **Vite** 5, 6, 7, and 8 — specifically the most recent release in the `~5`, `~6.4`, `~7.3`, and `8` ranges.
-- **Node** 22, 24, 25, and 26 on Linux; Node 24 on macOS and Windows.
+- **Node** 22, 24, and 26 on Linux; Node 26 on macOS and Windows.
 
 ### Support policy
 

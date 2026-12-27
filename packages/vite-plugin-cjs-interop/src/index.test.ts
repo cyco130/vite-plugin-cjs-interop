@@ -38,6 +38,9 @@ async function callTransform(
 	const result = await tr.handler.call(null as any, code, id, {
 		ssr: true,
 		moduleType: "js",
+		rawId: id,
+		attributes: {},
+		phase: "evaluation",
 	});
 
 	if (typeof result === "string") {
@@ -176,7 +179,7 @@ export { __cjsInteropSpecifier1__ as helper, __cjsInteropSpecifier2__ as Lib };`
 test("transforms renamed default re-export without hoisting", async () => {
 	const plugin = cjsInterop({
 		dependencies: ["foo"],
-		// eslint-disable-next-line @typescript-eslint/no-deprecated -- testing the manual override
+		// oxlint-disable-next-line typescript/no-deprecated -- testing the manual override
 		trustViteWithHoisting: false,
 	});
 	const output = await callTransform(plugin, DEFAULT_REEXPORT_INPUT, "x.js");
@@ -205,7 +208,7 @@ export { __cjsInteropSpecifier1__ as default };`);
 test("transforms renamed default-only re-export without hoisting", async () => {
 	const plugin = cjsInterop({
 		dependencies: ["foo"],
-		// eslint-disable-next-line @typescript-eslint/no-deprecated -- testing the manual override
+		// oxlint-disable-next-line typescript/no-deprecated -- testing the manual override
 		trustViteWithHoisting: false,
 	});
 	const output = await callTransform(
@@ -240,7 +243,7 @@ import * as __cjsInterop1__ from "foo";`);
 test("transforms default and namespace import without hoisting", async () => {
 	const plugin = cjsInterop({
 		dependencies: ["foo"],
-		// eslint-disable-next-line @typescript-eslint/no-deprecated -- testing the manual override
+		// oxlint-disable-next-line typescript/no-deprecated -- testing the manual override
 		trustViteWithHoisting: false,
 	});
 	const output = await callTransform(

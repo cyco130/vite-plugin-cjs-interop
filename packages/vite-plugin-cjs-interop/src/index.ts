@@ -46,7 +46,7 @@ export function cjsInterop(options: CjsInteropOptions): Plugin {
 	const {
 		client = false,
 		apply = "both",
-		// eslint-disable-next-line @typescript-eslint/no-deprecated
+		// oxlint-disable-next-line typescript/no-deprecated
 		trustViteWithHoisting: trustViteWithHoistingOption,
 	} = options;
 
