@@ -8,7 +8,7 @@
 	"minimumReleaseAge": "1 day",
 	"packageRules": [
 		{
-			"matchPackageNames": ["@cyco130/eslint-config", "kill-em-all"],
+			"matchPackageNames": ["@cyco130/oxlint-config", "kill-em-all"],
 			"minimumReleaseAge": "0"
 		},
 		{
@@ -18,10 +18,6 @@
 		{
 			"matchDepTypes": ["peerDependencies"],
 			"enabled": false
-		},
-		{
-			"allowedVersions": "<7",
-			"matchPackageNames": ["typescript"]
 		},
 		{
 			"allowedVersions": "22",

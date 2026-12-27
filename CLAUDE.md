@@ -19,9 +19,9 @@ These are deliberate. Don't change them without a reason.
 - **ESM only.** No CJS output, no `"type": "commonjs"`. tsdown is configured for `format: ["esm"]` and `platform: "node"`.
 - **Strict TS** with `noUncheckedIndexedAccess` and `noImplicitOverride`.
 - **Relative imports use `.ts` extensions**, not `.js`. Lint enforces this; tsconfigs allow it via `allowImportingTsExtensions`. The point is that source runs natively under Node's TS support and Deno, no transpile step required.
-- **Tabs, 80 cols.** Markdown and `package.json` use 2-space indent (see [.prettierrc](.prettierrc)). Don't reformat with spaces.
+- **Tabs, 80 cols.** Markdown and `package.json` use 2-space indent (see [.oxfmtrc.json](.oxfmtrc.json)). Don't reformat with spaces.
 - **Node**: the published source in [packages/vite-plugin-cjs-interop/src/](packages/vite-plugin-cjs-interop/src/) targets the lowest `engines.node` major. The support range covers every active LTS and every Current release. Dev tooling, build configs, and scripts (e.g. `tsdown.config.ts`) can assume the latest minor of the most recent LTS — features that landed in recent LTS minors are fair game there; Current-only features aren't. Off-limits inside the package `src/`.
-- **ESLint config** comes from `@cyco130/eslint-config/node`. Lint rules live there, not in-repo.
+- **Oxlint config** comes from `@cyco130/oxlint-config/node`. Lint rules live there, not in-repo. Every rule is a warning; `--deny-warnings` is what makes them fail. The type-aware rules run on `oxlint-tsgolint`, which is a peer dependency of the config and not listed in `package.json`: pnpm installs it automatically.
 
 ## Library invariants
 
@@ -41,9 +41,9 @@ Run from the repo root unless noted.
 - `pnpm build` — build the package.
 - `pnpm test` — runs every script matching `test:*` (uses pnpm's `/^test:/` pattern syntax). Adding a new `test:foo` script auto-joins the suite — no test runner registry to update.
 - `pnpm run ci` — runs the end-to-end benches against the **built** plugin across vite 5/6/7/8, all four quadrants (SSR/client × build/dev). The root script is `pnpm run build && pnpm ci && pnpm -r --stream run ci` — it rebuilds the plugin first and re-installs so the per-bench injected copies pick up the fresh `dist/`. Two gotchas: (a) the inner `pnpm ci` (frozen-lockfile) will fail loudly if your lockfile drifts; (b) must be spelled `pnpm run ci`, not `pnpm ci` — pnpm treats bare `pnpm ci` as the install alias.
-- `pnpm format` — Prettier write across the repo.
+- `pnpm format` — Oxfmt write across the repo.
 
-Inside [packages/vite-plugin-cjs-interop/](packages/vite-plugin-cjs-interop/), `pnpm test` fans out to `test:unit` (vitest), `test:typecheck` (`tsc --noEmit`), `test:lint` (eslint), and `test:package` (publint).
+Inside [packages/vite-plugin-cjs-interop/](packages/vite-plugin-cjs-interop/), `pnpm test` fans out to `test:unit` (vitest), `test:typecheck` (`tsc --noEmit`), `test:lint` (oxlint), and `test:package` (publint).
 
 ## Versioning and publishing
 

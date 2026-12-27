@@ -32,24 +32,24 @@
     "test": "pnpm run /^test:/",
     "test:unit": "vitest run",
     "test:typecheck": "tsc -p tsconfig.json",
-    "test:lint": "eslint . --max-warnings 0",
+    "test:lint": "oxlint --deny-warnings",
     "test:package": "publint --strict"
   },
   "dependencies": {
     "estree-walker": "^3.0.3",
-    "magic-string": "^1.4.5",
-    "minimatch": "^11.0.9",
-    "oxc-parser": "^0.159.0"
+    "magic-string": "^1.5.3",
+    "minimatch": "^11.0.27",
+    "oxc-parser": "^0.164.0"
   },
   "devDependencies": {
-    "@cyco130/eslint-config": "^9.0.4",
-    "@types/node": "^22.20.5",
-    "eslint": "^10.15.0",
+    "@cyco130/oxlint-config": "^0.1.0",
+    "@types/node": "^22.20.8",
+    "oxlint": "^1.99.0",
     "publint": "^0.3.25",
-    "tsdown": "0.23.7",
-    "typescript": "^6.0.3",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.0"
+    "tsdown": "0.23.13",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "vite": "~6.4 || ~7.3 || 8"

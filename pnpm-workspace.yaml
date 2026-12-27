@@ -9,10 +9,9 @@ packages:
 allowBuilds:
   esbuild: true
   puppeteer: true
-  unrs-resolver: true
 
 minimumReleaseAgeExclude:
-  - "@cyco130/eslint-config"
+  - "@cyco130/oxlint-config"
   - "kill-em-all"
 
 permissions:
