@@ -37,14 +37,14 @@
   },
   "dependencies": {
     "estree-walker": "^3.0.3",
-    "magic-string": "^1.5.3",
-    "minimatch": "^11.0.27",
-    "oxc-parser": "^0.164.0"
+    "magic-string": "^1.5.4",
+    "minimatch": "^11.0.33",
+    "oxc-parser": "^0.165.1"
   },
   "devDependencies": {
     "@cyco130/oxlint-config": "^0.1.0",
     "@types/node": "^22.20.8",
-    "oxlint": "^1.99.0",
+    "oxlint": "^1.100.0",
     "publint": "^0.3.25",
     "tsdown": "0.23.13",
     "typescript": "^7.1.2",
